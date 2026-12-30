@@ -108,16 +108,8 @@ INSERT INTO Categorias (nombre, descripcion, activo) VALUES
   ('Tecnico', 'Incidentes técnicos y errores', 1),
   ('Cuenta', 'Problemas de acceso, seguridad y cuentas', 1);
 
--- Hash para la contraseña: admin123
-INSERT INTO Usuarios (nombre_completo, correo, telefono, rol, password_hash, estado)
-VALUES (
-  'Administrador',
-  'admin@helpdesk.com',
-  '0000-0000',
-  'Admin',
-  '$2b$10$U9Ns.Dmkg92PNO1icyWiLuhewuBfTcWEmrJ4lGIM4/EJMXfpP2cGK',
-  'activo'
-);
+-- El administrador inicial se crea con: node create-admin.js
+-- Define ADMIN_EMAIL y ADMIN_PASSWORD (o pásalos por CLI). No hay credenciales por defecto.
 
 -- =========================================================
 -- TRIGGERS

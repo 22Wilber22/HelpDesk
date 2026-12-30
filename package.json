@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "nodemon src/index.js",
-    "start": "node src/index.js"
+    "start": "node src/index.js",
+    "test": "JWT_SECRET=test-jwt-secret node --test tests/*.mjs"
   },
   "keywords": [],
   "author": "Wilber Grande",
-  "license": "ISC",
+  "license": "MIT",
   "description": "API para el sistema de tickets de HelpDesk",
   "dependencies": {
     "bcrypt": "^6.0.0",

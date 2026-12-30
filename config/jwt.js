@@ -1,7 +1,16 @@
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
+import dotenv from 'dotenv';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'tu_clave_secreta_super_segura_aqui';
+dotenv.config();
+
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET || !String(JWT_SECRET).trim()) {
+    throw new Error(
+        'JWT_SECRET no está definido. Configura JWT_SECRET en las variables de entorno antes de iniciar la aplicación.'
+    );
+}
+
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '24h';
 
 // Generar token JWT
