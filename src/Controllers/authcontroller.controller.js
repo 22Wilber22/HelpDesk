@@ -36,14 +36,7 @@ export const login = async (req, res) => {
             return res.status(401).json({ error: 'Credenciales inválidas' });
         }
 
-        // Debug: Log para verificar (remover en producción)
-        console.log('Intentando login para:', correoValue);
-        console.log('Password recibida (primeros 10 chars):', passwordValue.substring(0, 10));
-        console.log('Hash almacenado (primeros 20 chars):', user.password_hash.substring(0, 20));
-        console.log('Estado del usuario:', user.estado);
-
         const isValidPassword = await comparePassword(passwordValue, user.password_hash);
-        console.log('Resultado de comparación de contraseña:', isValidPassword);
         
         if (!isValidPassword) {
             return res.status(401).json({ error: 'Credenciales inválidas' });

@@ -1,6 +1,9 @@
+import dotenv from "dotenv";
 import express from "express";
 import swaggerUi from "swagger-ui-express";
 import swaggerJsdoc from "swagger-jsdoc";
+
+dotenv.config();
 
 // Importar rutas
 import authRoutes from "./routes/auth.routes.js";
